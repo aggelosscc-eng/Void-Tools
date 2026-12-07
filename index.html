@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Tools</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a software label's launch: dark, cinematic, exact
+   IDEA    the apps' own look: black glass, a cyan-white V, light cut at -18 degrees
+   PICTURE the glowing V in a looping hero video, then each app's real windows
+   COLOUR  void black, white glow, one accent per tool; same palette in both themes
+   TYPE    Unbounded titles, Manrope body, JetBrains Mono labels */
+:root {
+  --void: #050508; --void-2: #0a0a10; --ink: #f3f2f7; --muted: #9a99ab;
+  --hair: rgba(255,255,255,.12); --lilac: #9eeaff;
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --gutter: clamp(16px, 4vw, 56px); --rise: 32.492vw; --seam-w: 105.146vw;
+  color-scheme: dark;
+}
+:root[data-theme=light], :root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { background: var(--void); }
+body { background: var(--void); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.12; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-size: clamp(26px, 3.2vw, 44px); }
+.kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.glow { background: #fff; border-radius: 2px; box-shadow: 0 0 3px #fff, 0 0 12px rgba(255,255,255,.85), 0 0 34px rgba(120,230,255,.6), 0 0 90px rgba(120,230,255,.28); }
+
+/* nav */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--gutter); background: linear-gradient(to bottom, rgba(5,5,8,.88), rgba(5,5,8,0)); }
+.nav-logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--f-display); font-weight: 800; font-size: 14px; letter-spacing: .08em; }
+.nav-logo img { width: 30px; height: 30px; border-radius: 7px; }
+.nav-links { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.nav-links a, .nav-links button { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 8px 9px; border: 1px solid transparent; background: none; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links .cta { color: var(--ink); border-color: rgba(255,255,255,.35); margin-left: 8px; }
+.nav-links .cta:hover { background: #fff; color: #000; }
+.nav-links .dc { color: #00161c; background: #9eeaff; border-color: #9eeaff; margin-left: 6px; }
+@media (max-width: 1080px) { .nav-links a:not(.dc) { display: none; } }
+@media (max-width: 420px) { .nav-links .dc { display: none; } }
+
+/* hero */
+.hero { position: relative; height: calc(100svh + var(--rise)); background: #020203; }
+.hero-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; display: grid; align-items: end; overflow: hidden; isolation: isolate; padding: 90px var(--gutter) clamp(48px, 11svh, 120px); }
+.hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.hero video { z-index: 1; opacity: 0; transition: opacity 1.2s ease; }
+.hero video.ready { opacity: 1; }
+.hero-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(5,5,8,.6) 0%, rgba(5,5,8,0) 20%, rgba(5,5,8,0) 52%, rgba(5,5,8,.78) 86%, var(--void) 100%), radial-gradient(70% 60% at 50% 48%, transparent 55%, rgba(5,5,8,.55) 100%); }
+.logo { position: relative; z-index: 3; display: grid; gap: 14px; justify-items: start; max-width: 40vw; }
+.wordmark { font-family: var(--f-display); font-weight: 800; font-size: clamp(48px, 8vw, 116px); letter-spacing: .06em; line-height: .92; text-shadow: 0 0 30px rgba(120,230,255,.3), 0 0 60px rgba(120,230,255,.25); }
+.wordmark span { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(10px); animation: letter .9s cubic-bezier(.2,.8,.2,1) forwards; }
+.wordsub { font-family: var(--f-mono); font-size: clamp(12px, 1.3vw, 15px); letter-spacing: .9em; color: #fff; opacity: 0; animation: fade 1s 1.4s forwards; }
+.hero-line { width: 160px; height: 2px; transform-origin: 0 50%; transform: rotate(-18deg) scaleX(0); animation: slash .8s 1.1s cubic-bezier(.2,.8,.2,1) forwards; margin: 62px 0 10px; }
+.hero-tag { color: #cfd3dc; font-size: 15px; max-width: 38ch; opacity: 0; animation: fade 1s 1.7s forwards; }
+.scroll-cue { position: absolute; bottom: 26px; right: var(--gutter); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; }
+.scroll-cue i { width: 1px; height: 44px; background: linear-gradient(#fff, transparent); animation: cue 1.8s infinite; transform-origin: top; }
+@keyframes slash { to { transform: rotate(-18deg) scaleX(1); } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes letter { to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 760px) { .logo { max-width: none; } }
+
+/* chapters with diagonal seams */
+.chapter { position: relative; margin-top: calc(-1 * var(--rise)); min-height: calc(var(--rise) + 100svh); display: flex; flex-direction: column; padding: calc(var(--rise) * .5 + 6svh) var(--gutter); }
+.chapter-bg { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(55% 50% at 70% 38%, color-mix(in srgb, var(--c) 22%, transparent), transparent 72%), var(--void-2); clip-path: polygon(0 var(--rise), 100% 0, 100% 100%, 0 100%); }
+.flip .chapter-bg { background: radial-gradient(55% 50% at 30% 62%, color-mix(in srgb, var(--c) 22%, transparent), transparent 72%), var(--void-2); }
+.amb { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; filter: blur(60px) saturate(1.4) brightness(.5); opacity: .5; transition: opacity .8s; }
+.chapter-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(162deg, rgba(5,5,8,.4) 0%, rgba(5,5,8,0) 30%, rgba(5,5,8,.1) 55%, rgba(5,5,8,.88) 90%); }
+.seam { position: absolute; left: 0; top: var(--rise); width: var(--seam-w); height: 0; transform-origin: 0 0; transform: rotate(-18deg); z-index: 5; pointer-events: none; }
+.seam-line { position: absolute; left: 0; right: 0; top: -1px; height: 2px; transform-origin: 0 50%; transition: transform 1s cubic-bezier(.65,0,.15,1); }
+.seam-title { position: absolute; left: 24%; bottom: 12px; display: flex; align-items: baseline; gap: 14px; white-space: nowrap; transition: opacity .5s .6s, transform .7s .6s cubic-bezier(.2,.8,.2,1); }
+.seam-title b { font-family: var(--f-display); font-weight: 800; font-size: clamp(17px, 2.7vw, 42px); letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 0 22px rgba(255,255,255,.45); }
+.seam-title span { font-family: var(--f-mono); font-size: clamp(11px, 1vw, 14px); letter-spacing: .2em; color: var(--c, var(--lilac)); }
+.seam.armed .seam-line { transform: scaleX(0); }
+.seam.armed .seam-title { opacity: 0; transform: translateY(12px); }
+
+.ch-grid { position: relative; z-index: 4; flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 4.5vw, 80px); }
+.flip .ch-grid { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
+.ch-grid > :first-child { align-self: end; margin-top: calc(var(--rise) * .5); }
+.ch-grid > :last-child { align-self: start; margin-bottom: calc(var(--rise) * .5); }
+.chapter-copy { display: grid; gap: 16px; text-shadow: 0 1px 18px rgba(0,0,0,.6); max-width: 540px; }
+.chapter-copy > p:not(.kicker) { color: #d6d5e2; max-width: 52ch; }
+.chapter-copy .kicker { color: var(--c); }
+.ticks { list-style: none; display: grid; gap: 8px; }
+.ticks li { display: flex; gap: 10px; color: #d6d5e2; font-size: 15px; }
+.ticks li::before { content: ""; flex: none; width: 14px; height: 2px; margin-top: 11px; background: var(--c, #fff); box-shadow: 0 0 8px var(--c, #fff); transform: rotate(-18deg); }
+.go { justify-self: start; display: inline-flex; align-items: center; gap: 12px; padding: 13px 20px; border: 1px solid #fff; background: #fff; color: #000; font-weight: 700; font-size: 14px; letter-spacing: .02em; text-decoration: none; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); transition: background .2s, color .2s; }
+.go:hover { background: transparent; color: #fff; }
+.chip { justify-self: start; font-family: var(--f-mono); font-size: 13px; color: var(--ink); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); padding: 6px 11px; }
+
+/* screenshot frame */
+.shotbox { justify-self: center; width: min(100%, calc(var(--hmax) * var(--ar))); --hmax: min(540px, 58svh); display: grid; gap: 12px; }
+.device { position: relative; aspect-ratio: var(--ar); width: 100%; background: #0b0b10; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 90px color-mix(in srgb, var(--c) 22%, transparent); transform: perspective(1600px) rotateY(-9deg) rotateX(2deg); transform-origin: 60% 50%; overflow: hidden; border-radius: 6px; }
+.flip .device { transform: perspective(1600px) rotateY(9deg) rotateX(2deg); transform-origin: 40% 50%; }
+.device img, .device video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.device img { opacity: 0; transition: opacity .55s ease; }
+.device img.on { opacity: 1; }
+.device::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.08), transparent 35%); pointer-events: none; }
+.shotbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.shotbar .cap b { color: var(--ink); font-weight: 600; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dots button { width: 22px; height: 6px; padding: 0; border: 0; background: rgba(255,255,255,.2); transform: skewX(-18deg); }
+.dots button[aria-pressed="true"] { background: var(--c); box-shadow: 0 0 10px var(--c); }
+
+/* line-up */
+.lineup { padding-top: calc(var(--rise) + 36px); padding-bottom: calc(var(--rise) + 48px); }
+.lineup-inner { position: relative; z-index: 4; display: grid; gap: 32px; }
+.tools-copy { display: grid; gap: 12px; max-width: 60ch; }
+.tools-copy p:not(.kicker) { color: #d6d5e2; }
+.panels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel { position: relative; background: rgba(11,11,17,.8); border: 1px solid var(--hair); backdrop-filter: blur(10px); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); transition: border-color .2s, transform .3s; text-decoration: none; color: inherit; display: block; }
+.panel .shot { aspect-ratio: 16 / 10; background: #111; overflow: hidden; }
+.panel .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.panel-body { padding: 12px 14px 14px; display: grid; gap: 4px; }
+.panel h3 { font-size: 15px; }
+.panel .kind { font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.panel p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.panel .from { font-family: var(--f-mono); font-size: 12px; color: var(--ink); margin-top: 4px; }
+.panel::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--c); opacity: 0; transition: opacity .2s; box-shadow: 0 0 12px var(--c); }
+.panel:hover, .panel:focus-visible { border-color: rgba(255,255,255,.6); transform: translateY(-6px); }
+.panel:hover::after, .panel:focus-visible::after { opacity: 1; }
+
+/* portal */
+.chapter.portal { min-height: calc(var(--rise) + 86svh); }
+.portal .chapter-bg { background: radial-gradient(50% 45% at 50% 62%, rgba(120,230,255,.16), transparent 70%), var(--void); }
+.portal-ring { position: absolute; left: 50%; top: calc(var(--rise) * .5 + 48svh); width: min(46vw, 420px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 0 20px rgba(255,255,255,.6), inset 0 0 30px rgba(120,230,255,.35), 0 0 120px rgba(120,230,255,.25); }
+.portal-ring img { position: absolute; inset: 18%; width: 64%; opacity: .22; filter: blur(1px); }
+.portal-copy { position: absolute; z-index: 4; left: 50%; top: calc(var(--rise) * .5 + 48svh); transform: translate(-50%, -50%); width: min(560px, calc(100% - 2 * var(--gutter))); text-align: center; display: grid; gap: 14px; justify-items: center; }
+.portal-copy p:not(.kicker) { color: #cfcedb; }
+.portal-copy .go { justify-self: center; }
+.site-foot { position: relative; z-index: 9; padding: 28px var(--gutter) 36px; border-top: 1px solid var(--hair); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; background: var(--void); }
+
+#portal-ov { position: fixed; inset: 0; z-index: 200; pointer-events: none; visibility: hidden; }
+#portal-ov.on { visibility: visible; pointer-events: auto; }
+#portal-ov .fillwrap { position: absolute; inset: 0; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 16px rgba(120,230,255,.85)); }
+#portal-ov .fill { position: absolute; inset: 0; background: var(--void); clip-path: circle(0px at 50% 50%); }
+#portal-ov .pl { position: absolute; left: 50%; top: 50%; width: 130vmax; height: 2px; margin-left: -65vmax; margin-top: -1px; transform: rotate(-18deg) scaleX(0); }
+#portal-ov .ring { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 14px #fff, 0 0 40px rgba(120,230,255,.7), inset 0 0 14px rgba(255,255,255,.6); transform: scale(0); }
+
+/* catalogue */
+.svc { min-height: 100vh; background: radial-gradient(90% 50% at 80% -10%, rgba(120,230,255,.09), transparent 60%), var(--void); }
+.svc-top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 14px var(--gutter); background: rgba(5,5,8,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
+.svc-tabs { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; }
+.tab { padding: 8px 12px; min-height: 40px; border: 1px solid var(--hair); background: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tab[aria-pressed="true"] { color: #000; background: #fff; border-color: #fff; }
+.tab:hover:not([aria-pressed="true"]) { color: var(--ink); border-color: rgba(255,255,255,.4); }
+.ghost { padding: 8px 12px; min-height: 40px; border: 1px solid rgba(255,255,255,.35); background: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.ghost:hover { background: #fff; color: #000; }
+.svc-hero { max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6vw, 84px) var(--gutter) 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; position: relative; }
+.svc-hero::before { content: ""; position: absolute; inset: 0 var(--gutter); z-index: -1; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(70% 80% at 30% 40%, #000, transparent 75%); -webkit-mask-image: radial-gradient(70% 80% at 30% 40%, #000, transparent 75%); }
+.sh-copy { display: grid; gap: 18px; }
+.sh-copy .kicker { display: inline-flex; align-items: center; gap: 10px; color: #9eeaff; }
+.sh-copy .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9eeaff; box-shadow: 0 0 12px #9eeaff; }
+.svc-hero h1 { font-size: clamp(38px, 5.6vw, 76px); font-weight: 800; letter-spacing: -.01em; line-height: 1.02; }
+.svc-hero h1 em { font-style: normal; background: linear-gradient(100deg, #fff 10%, #9eeaff 55%, #8be36b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.svc-hero .sh-copy > p:not(.kicker) { color: #c9c8d6; max-width: 52ch; font-size: 17px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts span { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--hair); background: rgba(255,255,255,.03); color: #dcdbe6; }
+.facts svg { width: 15px; height: 15px; color: #9eeaff; flex: none; }
+.quick { position: relative; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: linear-gradient(160deg, rgba(158,234,255,.08), rgba(10,10,16,.85) 45%); box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); padding: 10px; overflow: hidden; }
+.quick::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; background: url(img/mark-soft.png) center / contain no-repeat; opacity: .12; pointer-events: none; }
+.quick h2 { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 8px; }
+.qrow { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 12px; background: none; text-align: left; transition: background .2s; }
+.qrow:hover { background: rgba(255,255,255,.05); }
+.qrow img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; object-position: left top; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 16px color-mix(in srgb, var(--c) 30%, transparent); }
+.qrow b { display: block; font-size: 15px; }
+.qrow small { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qrow .qp { font-family: var(--f-mono); font-size: 13px; color: var(--c); white-space: nowrap; }
+@media (max-width: 900px) { .svc-hero { grid-template-columns: minmax(0, 1fr); } }
+.svc-body { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter) 60px; display: grid; gap: 56px; }
+.group { display: grid; gap: 18px; }
+.group-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.group-head h2 { font-size: clamp(22px, 2.6vw, 32px); }
+.group-head .count { font-family: var(--f-mono); font-size: 12px; color: var(--muted); letter-spacing: .1em; }
+.group-head i { flex: 1; min-width: 40px; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.5), transparent); align-self: center; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.card { position: relative; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, #0d0d14), #0a0a10 40%); border: 1px solid rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transition: border-color .25s, transform .3s, box-shadow .3s; }
+.card:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-4px); box-shadow: 0 24px 70px color-mix(in srgb, var(--c) 16%, transparent), inset 0 1px 0 rgba(255,255,255,.08); }
+.card.hot { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.ribbon { position: absolute; top: 14px; right: 14px; z-index: 2; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #06130a; background: var(--c); padding: 5px 10px; border-radius: 99px; box-shadow: 0 0 20px color-mix(in srgb, var(--c) 60%, transparent); }
+.card-art { aspect-ratio: 16 / 9; overflow: hidden; position: relative; background: #111; margin: 10px 10px 0; border-radius: 11px; border: 1px solid rgba(255,255,255,.08); }
+.card-art img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.card:hover .card-art img { transform: scale(1.04); }
+.card-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10,10,16,.75)); }
+.card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card-kind { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.card-kind::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.card h3 { font-size: 20px; }
+.card p { color: var(--muted); font-size: 14px; }
+.card ul { list-style: none; display: grid; gap: 7px; font-size: 13.5px; color: #d6d5e2; }
+.card li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+.card li::before { content: ""; width: 10px; height: 6px; margin: 5px 0 0 3px; border-left: 2px solid var(--c); border-bottom: 2px solid var(--c); transform: rotate(-45deg); }
+.cseg { display: flex; gap: 4px; padding: 4px; margin-top: 6px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); }
+.cseg button { flex: 1 1 0; min-height: 38px; padding: 0 6px; border: 0; border-radius: 9px; background: none; color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s; }
+.cseg button:hover { color: var(--ink); }
+.cseg button[aria-pressed="true"] { background: var(--c); color: #05060a; box-shadow: 0 4px 18px color-mix(in srgb, var(--c) 40%, transparent); }
+.cseg.one button { cursor: default; }
+.cseg.one button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+.card-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.price { display: grid; line-height: 1.1; gap: 4px; }
+.price b { font-family: var(--f-display); font-weight: 800; font-size: 36px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price b span { font-family: var(--f-body); font-weight: 600; font-size: 14px; color: var(--muted); margin-left: 4px; }
+.price small { font-size: 12.5px; color: var(--c); min-height: 1.2em; }
+.card-foot button { padding: 0 18px; min-height: 46px; border-radius: 11px; background: #fff; color: #000; border: 0; font-weight: 800; font-size: 14px; white-space: nowrap; transition: background .2s, box-shadow .2s; }
+.card-foot button:hover { background: var(--c); box-shadow: 0 8px 26px color-mix(in srgb, var(--c) 40%, transparent); }
+.tab { border-radius: 99px; padding: 8px 16px; }
+.tab .n { margin-left: 6px; opacity: .6; }
+.tab { white-space: nowrap; flex: none; }
+@media (max-width: 760px) {
+  .svc-top { gap: 10px; }
+  .svc-top #back-intro { margin-left: auto; }
+  .svc-tabs { order: 3; flex: 1 0 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+}
+.svc-foot { border-top: 1px solid var(--hair); padding: 28px var(--gutter) 40px; color: var(--muted); font-size: 13px; max-width: 1280px; margin: 0 auto; display: grid; gap: 6px; }
+
+/* order modal */
+.modal { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal-back { position: absolute; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+.modal-card { position: relative; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #0c0c13; border: 1px solid rgba(255,255,255,.18); padding: 24px; display: grid; gap: 18px; clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); }
+.modal-card h2 { font-size: 24px; }
+.modal-x { position: absolute; top: 14px; right: 40px; background: none; border: 1px solid var(--hair); width: 34px; height: 34px; font-size: 18px; line-height: 1; }
+.field { display: grid; gap: 6px; }
+.lbl { font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label { flex: 1; min-width: 150px; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid rgba(255,255,255,.16); cursor: pointer; font-size: 14px; }
+.seg label:has(input:checked) { border-color: var(--c, #fff); background: color-mix(in srgb, var(--c, #fff) 10%, transparent); }
+.seg input { margin-top: 4px; accent-color: var(--c, #fff); }
+.seg small { display: block; color: var(--muted); font-size: 12px; }
+.total { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.total b { font-family: var(--f-mono); font-size: 30px; font-variant-numeric: tabular-nums; }
+.total small { color: var(--muted); font-size: 13px; }
+.modal .go { justify-self: stretch; justify-content: center; }
+.summary { white-space: pre-wrap; font-family: var(--f-mono); font-size: 13px; background: #13131c; border: 1px solid var(--hair); padding: 14px; }
+.contact { font-size: 14px; color: #cfcedb; }
+.contact b { font-family: var(--f-mono); color: #fff; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+
+@media (max-width: 860px) {
+  .chapter { padding-top: calc(var(--rise) + 40px); padding-bottom: calc(var(--rise) + 32px); }
+  .ch-grid, .flip .ch-grid { grid-template-columns: 1fr; align-content: end; gap: 28px; }
+  .ch-grid > :first-child, .ch-grid > :last-child { margin: 0; align-self: auto; }
+  .ch-grid .media { order: -1; }
+  .shotbox { --hmax: 46svh; }
+  .device, .flip .device { transform: none; }
+}
+@media (max-width: 720px) { .seam-title { left: 8%; } }
+
+/* Christmas sale: shown only until 1 Jan 2027 (class "xmas" on <html>) */
+#xbar { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 40px; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 var(--gutter); background: linear-gradient(90deg, #6d0b18, #b3182c 32%, #0f6b3a 68%, #0a4a29); color: #fff; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+#xbar[hidden] { display: none; }
+#xbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: repeating-linear-gradient(-45deg, #fff 0 6px, #e3263b 6px 12px); opacity: .85; }
+#xbar svg { width: 16px; height: 16px; flex: none; animation: spin 8s linear infinite; }
+#xbar .em { font-family: var(--f-display); font-weight: 800; color: #ffd36b; letter-spacing: .02em; }
+#xbar .cd { font-family: var(--f-mono); font-size: 12.5px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.25); padding: 3px 9px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+#xbar a { color: #fff; font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.6); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 720px) { #xbar .long, #xbar a { display: none; } #xbar { gap: 8px; font-size: 12.5px; } }
+html.xmas .nav { top: 40px; }
+html.xmas .svc-top { top: 40px; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; display: none; }
+html.xmas #snow { display: block; }
+.lights { display: none; position: absolute; left: 0; right: 0; height: 34px; justify-content: space-between; padding: 0 14px; pointer-events: none; z-index: 4; }
+html.xmas .lights { display: flex; }
+.lights::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px; border-bottom: 1.5px solid rgba(40,50,45,.95); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.lights i { position: relative; width: 9px; height: 14px; margin-top: var(--y); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--b); box-shadow: 0 0 8px var(--b), 0 0 20px var(--b); animation: twinkle 2.2s ease-in-out infinite; }
+.lights i::before { content: ""; position: absolute; left: 1.5px; top: -4px; width: 6px; height: 5px; border-radius: 1px; background: #3a423e; }
+.lights i:nth-child(4n+1) { --b: #ff4d5e; } .lights i:nth-child(4n+2) { --b: #ffd36b; } .lights i:nth-child(4n+3) { --b: #3ddc84; } .lights i:nth-child(4n+4) { --b: #6fc8ff; }
+@keyframes twinkle { 50% { opacity: .35; box-shadow: 0 0 3px var(--b); } }
+.hero .lights { top: 104px; }
+.svc-hero .lights { top: -6px; left: var(--gutter); right: var(--gutter); }
+.xbadge { display: none; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 16px 10px 10px; border-radius: 14px; background: linear-gradient(120deg, rgba(179,24,44,.9), rgba(15,107,58,.9)); box-shadow: 0 12px 40px rgba(179,24,44,.35), inset 0 1px 0 rgba(255,255,255,.2); transform: rotate(-3deg); opacity: 0; animation: fade 1s 2s forwards; }
+html.xmas .xbadge { display: inline-flex; }
+.xbadge b { font-family: var(--f-display); font-weight: 800; font-size: 26px; color: #fff; background: rgba(0,0,0,.25); padding: 4px 10px; border-radius: 10px; }
+.xbadge span { font-size: 13px; line-height: 1.3; font-weight: 700; color: #fff; }
+.xbadge span small { display: block; font-weight: 500; opacity: .85; }
+s.was { color: var(--muted); text-decoration-color: #ff4d5e; text-decoration-thickness: 2px; font-weight: 500; }
+.price b s.was { font-family: var(--f-body); font-size: 16px; margin-right: 6px; vertical-align: middle; }
+.chip .off { font-family: var(--f-display); color: #fff; background: #c41f35; padding: 1px 7px; border-radius: 6px; font-size: 12px; }
+.facts .xpill { display: none; background: linear-gradient(120deg, #b3182c, #0f6b3a); border-color: rgba(255,255,255,.25); color: #fff; }
+html.xmas .facts .xpill { display: inline-flex; }
+.xonly { display: none; } html.xmas .xonly { display: inline; }
+.facts .xpill svg { color: #ffd36b; }
+html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 3; background: repeating-linear-gradient(-45deg, #fff 0 6px, #e3263b 6px 12px); opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="xbar" role="region" aria-label="Christmas sale" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg><span><span class="em">Christmas sale −20%</span><span class="long"> on every tool and plan until New Year</span></span><span class="cd" id="xcount" aria-label="Time left"></span><a href="https://discord.gg/5cXwc5sBX" target="_blank" rel="noopener">Order on Discord</a></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div id="home">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-logo" href="#top"><img src="img/logo.png" alt="">VOID TOOLS</a>
+    <div class="nav-links">
+      <a href="#controller">Controller</a>
+      <a href="#studio">Studio</a>
+      <a href="#void-ai">Void AI</a>
+      <a href="#separator">Separator</a>
+      <a href="#lyrics">Lyrics</a>
+      <a href="#tour">Trailer</a>
+      <button class="cta" type="button" data-enter="all">Tools &amp; prices</button>
+      <a class="dc" href="https://discord.gg/5cXwc5sBX" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+   <div class="hero-stage">
+    <img class="poster" src="img/hero.jpg" alt="">
+    <video id="hero-video" muted loop playsinline preload="auto" poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+    <div class="logo">
+      <h1 class="wordmark" aria-label="Void"><span style="animation-delay:.5s">V</span><span style="animation-delay:.6s">O</span><span style="animation-delay:.7s">I</span><span style="animation-delay:.8s">D</span></h1>
+      <p class="wordsub">TOOLS</p>
+      <div class="hero-line glow" aria-hidden="true"></div>
+      <p class="hero-tag">Five Windows apps for controllers, video, AI and music. Every one of them runs on your own PC.</p>
+      <div class="xbadge"><b>−20%</b><span>Christmas sale<small>Every tool, every plan, until New Year</small></span></div>
+    </div>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+   </div>
+  </header>
+
+  <section class="chapter" id="controller" style="z-index:2; --c:#3fe0ff" aria-labelledby="cv-h">
+    <div class="chapter-bg"><img class="amb" alt="" src="img/controller-sticks.jpg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>01</span><b>Controller Opti</b></div></div>
+    <div class="ch-grid">
+      <div class="chapter-copy">
+        <p class="kicker">Controllers · 0 µs added delay</p>
+        <h2 id="cv-h">Make your controller feel instant.</h2>
+        <p>Void Controller Opti sits between your pad and the game. It fixes the dead travel that makes controls feel sluggish or heavy, then passes the result to a virtual pad the game reads. It samples at up to 8000 Hz, and every number it shows is measured live.</p>
+        <ul class="ticks">
+          <li>Xbox pads over XInput; DualSense, DualShock 4 and third-party pads over HID</li>
+          <li>Deadzone type, inner and outer point, anti-deadzone, curves and S-curve per stick and trigger</li>
+          <li>Presets from Neutral to Snap, Responsive and Drift Repair, plus plain-text profiles</li>
+          <li>Setup checklist, Timing page with live jitter, and a built-in guide in English or Greek</li>
+        </ul>
+        <span class="chip" data-chip="controller">€2 / month · €5 lifetime · updates on both</span>
+        <button class="go" type="button" data-enter="gaming">See Controller Opti prices →</button>
+      </div>
+      <figure class="shotbox media" style="--ar: 1.574">
+        <div class="device">
+          <img class="on" src="img/controller-sticks.jpg" alt="Stick tuning with live view of each stick" data-cap="Sticks">
+          <img src="img/controller-triggers.jpg" alt="Trigger tuning with curves" data-cap="Triggers" loading="lazy">
+          <img src="img/controller-timing.jpg" alt="Timing page with measured sample rate and jitter" data-cap="Timing" loading="lazy">
+          <img src="img/controller-setup.jpg" alt="Setup checklist" data-cap="Setup" loading="lazy">
+          <img src="img/controller-profiles.jpg" alt="Presets and saved profiles" data-cap="Profiles" loading="lazy">
+          <img src="img/controller-guide.jpg" alt="Built-in tuning guide" data-cap="Guide" loading="lazy">
+        </div>
+        <figcaption class="shotbar"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter flip" id="studio" style="z-index:3; --c:#9b6bff" aria-labelledby="vid-h">
+    <div class="chapter-bg"><img class="amb" alt="" src="img/studio-effects.jpg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>02</span><b>Void Studio</b></div></div>
+    <div class="ch-grid">
+      <figure class="shotbox media" style="--ar: 1.664">
+        <div class="device">
+          <img class="on" src="img/studio-effects.jpg" alt="Effects library with AI, colour and glitch categories" data-cap="Effects">
+          <img src="img/studio-trans.jpg" alt="Transitions library" data-cap="Transitions" loading="lazy">
+          <img src="img/studio-editor.jpg" alt="Editor with preview and multi-track timeline" data-cap="Timeline" loading="lazy">
+          <img src="img/studio-start.jpg" alt="New project screen with aspect ratio presets" data-cap="New project" loading="lazy">
+        </div>
+        <figcaption class="shotbar"></figcaption>
+      </figure>
+      <div class="chapter-copy">
+        <p class="kicker">Video · edit and export in 4K</p>
+        <h2 id="vid-h">A full video editor with an effects library that doesn't end.</h2>
+        <p>Cut on a multi-track timeline, animate with keyframes and export up to 4K. Pick a canvas for YouTube, TikTok or Instagram in one click and start editing.</p>
+        <ul class="ticks">
+          <li>190 effects, 144 transitions, 98 filters and 40 animated backgrounds</li>
+          <li>AI background, AI person effect and AI face blur</li>
+          <li>Keyframes, masks, speed ramps, stickers, text and .srt subtitles</li>
+          <li>LUTs (.cube), custom fonts, and presets from 9:16 to 21:9 and 4K</li>
+        </ul>
+        <span class="chip" data-chip="studio">€5 / month · €10 / 3 months · €20 / year · €60 lifetime</span>
+        <button class="go" type="button" data-enter="media">See Void Studio prices →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="void-ai" style="z-index:4; --c:#8be36b" aria-labelledby="ai-h">
+    <div class="chapter-bg"><img class="amb" alt="" src="img/voidai-chat.jpg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>03</span><b>Void AI</b></div></div>
+    <div class="ch-grid">
+      <div class="chapter-copy">
+        <p class="kicker">AI · runs on your graphics card</p>
+        <h2 id="ai-h">Your own AI, living on your PC.</h2>
+        <p>Void V1.2 is one AI with five skills. It chats, writes and tests code, creates and edits pictures and videos, and watches links for you. Make your own AIs with their own skills and rules, and train them on your files.</p>
+        <ul class="ticks">
+          <li>Chat with web, Wikipedia and GitHub search, and Memory that learns your files</li>
+          <li>Coding that tests its code in a sandbox and builds .exe and .dll files</li>
+          <li>Photo and video: create, edit with words, trim, crop, 9:16, gifs and more</li>
+          <li>Watcher: paste a YouTube, TikTok or Instagram link and it watches it</li>
+          <li>Chat, code, image and video trainers, Remote PC control and phone access</li>
+        </ul>
+        <span class="chip" data-chip="ai">€10 / month · €20 / 3 months · €50 / year · €200 lifetime + Pro + priority</span>
+        <button class="go" type="button" data-enter="ai">See Void AI prices →</button>
+      </div>
+      <figure class="shotbox media" style="--ar: 1.597">
+        <div class="device">
+          <img class="on" src="img/voidai-chat.jpg" alt="Void AI chat with suggested tasks" data-cap="Chat">
+        </div>
+        <figcaption class="shotbar"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter flip" id="separator" style="z-index:5; --c:#4f8cff" aria-labelledby="voc-h">
+    <div class="chapter-bg"><img class="amb" alt="" src="img/separator-adv.jpg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>04</span><b>Song Separator</b></div></div>
+    <div class="ch-grid">
+      <figure class="shotbox media" style="--ar: 1.470">
+        <div class="device">
+          <img class="on" src="img/separator-adv.jpg" alt="Song Separator with models, GPU device and blend options" data-cap="Advanced">
+          <img src="img/separator.jpg" alt="Song Separator ready for a song" data-cap="Drop a song" loading="lazy">
+        </div>
+        <figcaption class="shotbar"></figcaption>
+      </figure>
+      <div class="chapter-copy">
+        <p class="kicker">Audio · stems on your GPU</p>
+        <h2 id="voc-h">Split any song into stems you can mix.</h2>
+        <p>Drop in a track, press Separate and get clean vocals and instrumental from your graphics card. Play them back together, solo one, and save in the format you need.</p>
+        <ul class="ticks">
+          <li>UVR MDX-NET vocal and instrumental models</li>
+          <li>Fast, Balanced and Best quality, with GPU acceleration through DirectML</li>
+          <li>Save as 16-bit, 24-bit or float, automatically</li>
+          <li>Keyboard driven: space to play, 1–9 to toggle stems</li>
+        </ul>
+        <span class="chip" data-chip="separator">€5 lifetime · updates included</span>
+        <button class="go" type="button" data-enter="media">See Song Separator prices →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="lyrics" style="z-index:6; --c:#ff7a45" aria-labelledby="lrc-h">
+    <div class="chapter-bg"><img class="amb" alt="" src="img/lyrics.jpg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>05</span><b>Lyrics to LRC</b></div></div>
+    <div class="ch-grid">
+      <div class="chapter-copy">
+        <p class="kicker">Audio · runs offline</p>
+        <h2 id="lrc-h">Any song in, synced lyrics out.</h2>
+        <p>Drop a song on the window and get an .lrc file back, line by line or word by word for karaoke. Recognition runs on your own graphics card.</p>
+        <ul class="ticks">
+          <li>Quality up to Max (large-v3), the slowest and most accurate</li>
+          <li>Pick the song's language, Greek included, or turn on mixed languages</li>
+          <li>Optional vocal isolation before transcribing</li>
+          <li>Line by line, word by word or plain text; copy or save .lrc</li>
+          <li>Fix misheard words, then add the song to your own training set</li>
+        </ul>
+        <span class="chip" data-chip="lyrics">€5 lifetime · updates included</span>
+        <button class="go" type="button" data-enter="media">See Lyrics to LRC prices →</button>
+      </div>
+      <figure class="shotbox media" style="--ar: .883">
+        <div class="device">
+          <img class="on" src="img/lyrics.jpg" alt="Lyrics to LRC main window with song, settings and lyrics panels" data-cap="Main window">
+        </div>
+        <figcaption class="shotbar"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter flip" id="tour" style="z-index:7; --c:#9eeaff" aria-labelledby="tour-h">
+    <div class="chapter-bg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>06</span><b>The tour</b></div></div>
+    <div class="ch-grid">
+      <figure class="shotbox media" style="--ar: 1.778">
+        <div class="device"><video id="tour-video" src="img/trailer.mp4" poster="img/trailer-poster.jpg" muted loop playsinline preload="metadata"></video></div>
+        <figcaption class="shotbar"><span class="cap"><b>Trailer</b> · 20 s</span></figcaption>
+      </figure>
+      <div class="chapter-copy">
+        <p class="kicker">Trailer · real screens</p>
+        <h2 id="tour-h">All five tools in twenty seconds.</h2>
+        <p>Cut from the real apps, no mock-ups. It plays while it's on screen.</p>
+        <button class="go" type="button" data-enter="all">Open the catalogue →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter lineup" id="tools" style="z-index:8; --c:#9eeaff" aria-labelledby="tools-h">
+    <div class="chapter-bg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>07</span><b>Every tool</b></div></div>
+    <div class="lineup-inner">
+      <div class="tools-copy">
+        <p class="kicker">07 · Every tool</p>
+        <h2 id="tools-h">All five, side by side.</h2>
+        <p>Controller tuning, video editing, a local AI, stem separation and synced lyrics. Pick one to jump back to it, or keep scrolling to open the prices.</p>
+      </div>
+      <div class="panels" id="panels"></div>
+    </div>
+  </section>
+
+  <section class="chapter portal" id="enter" style="z-index:9" aria-labelledby="enter-h">
+    <div class="chapter-bg"></div>
+    <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>08</span><b>Enter the Void</b></div></div>
+    <div class="portal-ring" aria-hidden="true"><img src="img/mark-soft.png" alt=""></div>
+    <div class="portal-copy">
+      <p class="kicker">Catalogue</p>
+      <h2 id="enter-h">Every tool, with prices.</h2>
+      <p>Plans, prices and how to order in one place. Keep scrolling and it opens.</p>
+      <button class="go" type="button" data-enter="all">Open the catalogue →</button>
+    </div>
+  </section>
+  <footer class="site-foot">
+    <span>© 2026 Void Tools</span>
+    <span>Windows 10 / 11 · <a href="https://discord.gg/5cXwc5sBX" target="_blank" rel="noopener">discord.gg/5cXwc5sBX</a></span>
+  </footer>
+</div>
+
+<main class="svc" id="services" hidden>
+  <header class="svc-top">
+    <a class="nav-logo" href="#tools" aria-label="Back to the intro"><img src="img/logo.png" alt="">VOID TOOLS</a>
+    <div class="svc-tabs" id="svc-tabs" aria-label="Filter tools"></div>
+    <button class="ghost" type="button" id="back-intro">Back to intro</button>
+  </header>
+  <section class="svc-hero">
+    <div class="lights" aria-hidden="true"></div>
+    <div class="sh-copy">
+      <p class="kicker">Catalogue · prices in EUR</p>
+      <h1>Tools &amp; <em>prices</em></h1>
+      <p>Pick a tool, choose a plan and order on Discord. Every plan includes updates, and lifetime means you pay once. <span class="xonly">Until New Year, everything is 20% off.</span></p>
+      <div class="facts">
+        <span class="xpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>−20% until New Year</span>
+        <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>Windows 10 / 11</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Runs on your PC</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Updates on every plan</span>
+      </div>
+    </div>
+    <div class="quick" id="quick"><h2>At a glance</h2></div>
+  </section>
+  <div class="svc-body" id="svc-body"></div>
+  <footer class="svc-foot">
+    <span>© 2026 Void Tools.</span>
+    <span>Orders and keys go through our Discord: discord.gg/5cXwc5sBX. Your order starts once we confirm it with you there.</span>
+  </footer>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title" id="modal-card"></div>
+</div>
+
+<div id="portal-ov" aria-hidden="true"><div class="fillwrap"><div class="fill"></div></div><div class="pl glow"></div><div class="ring"></div></div>
+
+<script>
+{
+const DISCORD = "https://discord.gg/5cXwc5sBX";
+
+const TOOLS = [
+  { id: "controller", name: "Controller Opti", kind: "Controllers", c: "#3fe0ff", desc: "Deadzones and curves for your pad, 0 µs added.", thumb: "img/controller-sticks.jpg", item: "controller" },
+  { id: "studio", name: "Void Studio", kind: "Video", c: "#9b6bff", desc: "190 effects, 144 transitions, 4K export.", thumb: "img/studio-effects.jpg", item: "studio" },
+  { id: "void-ai", name: "Void AI", kind: "AI", c: "#8be36b", desc: "Chat, code, photo, video and watcher, all local.", thumb: "img/voidai-chat.jpg", item: "ai" },
+  { id: "separator", name: "Song Separator", kind: "Audio", c: "#4f8cff", desc: "Vocals and instrumental stems on your GPU.", thumb: "img/separator-adv.jpg", item: "separator" },
+  { id: "lyrics", name: "Lyrics to LRC", kind: "Audio", c: "#ff7a45", desc: "Any song into synced .lrc lyrics, offline.", thumb: "img/lyrics.jpg", item: "lyrics" }
+];
+const CATS = [
+  { id: "gaming", label: "Gaming" },
+  { id: "media", label: "Video & audio" },
+  { id: "ai", label: "AI" }
+];
+const P = (label, price, per) => ({ label, price, per });
+const CATALOG = [
+  { id: "controller", cat: "gaming", art: "img/controller-sticks.jpg", c: "#3fe0ff", name: "Void Controller Opti", kind: "Gaming · controllers", desc: "Analogue conditioning and low-latency passthrough for game controllers, with live timing numbers.", bullets: ["Xbox, DualSense, DualShock 4 and third-party pads", "Per-stick deadzones, anti-deadzone and curves", "Presets and shareable profiles"], plans: [P("Monthly", 2, "per month · updates"), P("Lifetime", 5, "one-time · lifetime updates")] },
+  { id: "studio", cat: "media", art: "img/studio-effects.jpg", c: "#9b6bff", name: "Void Studio", kind: "Video · editor", desc: "A multi-track video editor with keyframes, AI effects and 4K export.", bullets: ["190 effects, 144 transitions, 98 filters", "AI background, person effect and face blur", "Presets for TikTok, YouTube, Instagram and 4K"], plans: [P("1 month", 5, "1 month · updates"), P("3 months", 10, "3 months · updates"), P("1 year", 20, "1 year · updates"), P("Lifetime", 60, "one-time · lifetime updates")] },
+  { id: "separator", cat: "media", art: "img/separator-adv.jpg", c: "#4f8cff", name: "Song Separator", kind: "Audio · stems", desc: "Split a song into vocals and instrumental on your graphics card and play the stems side by side.", bullets: ["UVR MDX-NET models", "Fast, Balanced and Best", "16-bit, 24-bit or float"], plans: [P("Lifetime", 5, "one-time · lifetime updates")] },
+  { id: "lyrics", cat: "media", art: "img/lyrics.jpg", c: "#ff7a45", name: "Lyrics to LRC", kind: "Audio · lyrics", desc: "Drop in a song, get synced lyrics back as LRC, word-by-word LRC or plain text.", bullets: ["Up to large-v3 quality", "Mixed languages and Greek", "Your own training set"], plans: [P("Lifetime", 5, "one-time · lifetime updates")] },
+  { id: "ai", cat: "ai", art: "img/voidai-chat.jpg", c: "#8be36b", name: "Void AI", kind: "AI · local", desc: "Your own AI on your PC: chat, code, photo, video and watcher skills, plus trainers and Remote.", bullets: ["Void V1.2 and your own custom AIs", "Tests code and builds .exe / .dll", "Lifetime adds Pro access and priority"], plans: [P("1 month", 10, "1 month · updates"), P("3 months", 20, "3 months · updates"), P("1 year", 50, "1 year · updates"), P("Lifetime", 200, "one-time · updates · Pro access · priority")] }
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const SALE = { pct: 20, end: new Date(2027, 0, 1, 0, 0, 0) };
+const saleOn = () => Date.now() < SALE.end.getTime();
+const sp = v => saleOn() ? Math.round(v * (100 - SALE.pct)) / 100 : v;
+const money = v => "€" + (Number.isInteger(v) ? v : v.toFixed(2));
+const was = v => saleOn() ? `<s class="was">${money(v)}</s> ` : "";
+const sm = v => was(v) + money(sp(v));
+const fromTxt = it => { const m = it.plans.reduce((a, b) => b.price < a.price ? b : a); return { price: m.price, per: m.label === "Lifetime" ? "lifetime" : m.label === "Monthly" || m.label === "1 month" ? "/ month" : m.label }; };
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const TAN18 = Math.tan(18 * Math.PI / 180), COS18 = Math.cos(18 * Math.PI / 180);
+function layout() {
+  const w = document.documentElement.clientWidth;
+  document.documentElement.style.setProperty("--rise", (w * TAN18).toFixed(2) + "px");
+  document.documentElement.style.setProperty("--seam-w", (w / COS18).toFixed(2) + "px");
+}
+function gate(el, scene, margin = "120px") {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? scene.start() : scene.stop()), { rootMargin: margin });
+  io.observe(el);
+}
+function videoScene(v, fadeIn) {
+  if (fadeIn) v.addEventListener("playing", () => v.classList.add("ready"), { once: true });
+  return { start() { if (REDUCED) return; const p = v.play(); if (p) p.catch(() => {}); }, stop() { v.pause(); } };
+}
+
+function buildChips() {
+  const short = p => p.label === "Lifetime" ? "lifetime" : p.label === "Monthly" || p.label === "1 month" ? "/ month" : p.label === "3 months" ? "/ 3 months" : "/ year";
+  $$("[data-chip]").forEach(el => {
+    const it = CATALOG.find(c => c.id === el.dataset.chip);
+    el.innerHTML = (saleOn() ? '<b class="off">−20%</b> ' : "") + it.plans.map(p => `${sm(p.price)} ${short(p)}`).join(" · ") + (it.id === "ai" ? " + Pro + priority" : "") + " · updates included";
+  });
+}
+function xmas() {
+  if (!saleOn()) return;
+  document.documentElement.classList.add("xmas");
+  const bar = $("#xbar"); bar.hidden = false;
+  const tick = () => {
+    const ms = SALE.end - Date.now();
+    if (ms <= 0) { location.reload(); return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+    $("#xcount").textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(sec).padStart(2, "0")}s`;
+  };
+  tick(); setInterval(tick, 1000);
+  $$(".lights").forEach(l => { const n = Math.max(12, Math.round(innerWidth / 46)); l.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--k:${i % 4};--y:${(Math.sin(i / n * Math.PI * 4) * 7 + 9).toFixed(1)}px;animation-delay:${(i * 0.37 % 2).toFixed(2)}s"></i>`).join(""); });
+  if (REDUCED) return;
+  const cv = $("#snow"), cx = cv.getContext("2d"); let W, H, fl = [];
+  const size = () => { const r = devicePixelRatio || 1; W = cv.width = innerWidth * r; H = cv.height = innerHeight * r; fl = Array.from({ length: Math.min(140, Math.round(innerWidth / 9)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2.2 + .6) * r, v: (Math.random() * .6 + .3) * r, a: Math.random() * 6.28, o: Math.random() * .5 + .35 })); };
+  size(); addEventListener("resize", size);
+  let run = true; document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) requestAnimationFrame(draw); });
+  function draw() { if (!run) return; cx.clearRect(0, 0, W, H); for (const f of fl) { f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .4; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } cx.globalAlpha = f.o; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill(); } requestAnimationFrame(draw); }
+  draw();
+}
+function buildTools() {
+  $("#panels").innerHTML = TOOLS.map(t => {
+    const f = fromTxt(CATALOG.find(c => c.id === t.item));
+    return `<a class="panel" href="#${t.id}" style="--c:${t.c}"><div class="shot"><img alt="${t.name} screenshot" src="${t.thumb}" loading="lazy"></div><div class="panel-body"><span class="kind">${t.kind}</span><h3>${t.name}</h3><p>${t.desc}</p><span class="from">from ${sm(f.price)} ${f.per}</span></div></a>`;
+  }).join("");
+}
+
+function armSeams() { $$(".seam").forEach(s => { if (s.getBoundingClientRect().top > innerHeight * .9) s.classList.add("armed"); }); }
+function seamObserver() { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("armed"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -18% 0px" }); $$(".seam").forEach(s => io.observe(s)); }
+function seamsScroll() { $$(".seam.armed").forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .82) s.classList.remove("armed"); }); }
+
+function setupFrames() {
+  $$(".shotbox").forEach(box => {
+    const imgs = $$(".device img", box), bar = $(".shotbar", box), sec = box.closest(".chapter"), amb = $(".amb", sec);
+    if (!imgs.length) return;
+    let i = 0, timer = 0, hover = false;
+    bar.innerHTML = `<span class="cap"><b></b> <span class="n"></span></span>` + (imgs.length > 1 ? `<span class="dots">${imgs.map((im, k) => `<button type="button" aria-label="Show ${im.dataset.cap}" aria-pressed="${k === 0}"></button>`).join("")}</span>` : "");
+    const show = k => {
+      i = (k + imgs.length) % imgs.length;
+      imgs.forEach((im, n) => im.classList.toggle("on", n === i));
+      $$(".dots button", bar).forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+      $(".cap b", bar).textContent = imgs[i].dataset.cap; $(".cap .n", bar).textContent = imgs.length > 1 ? `· ${i + 1}/${imgs.length}` : "";
+      if (amb) amb.src = imgs[i].getAttribute("src");
+    };
+    const restart = () => { clearInterval(timer); if (imgs.length > 1 && !REDUCED) timer = setInterval(() => { if (!hover) show(i + 1); }, 3400); };
+    $$(".dots button", bar).forEach((b, n) => b.addEventListener("click", () => { show(n); restart(); }));
+    box.addEventListener("pointerenter", () => { hover = true; }); box.addEventListener("pointerleave", () => { hover = false; });
+    show(0);
+    gate(sec, { start: restart, stop() { clearInterval(timer); } }, "0px");
+  });
+}
+
+let view = "home", portalBusy = false, portalArmed = true, lastY = 0, suppressHash = false;
+function showView(v) {
+  view = v; $("#home").hidden = v !== "home"; $("#services").hidden = v !== "services";
+  window.scrollTo(0, 0);
+  if (v === "home") { portalArmed = false; setTimeout(() => { portalArmed = true; }, 900); requestAnimationFrame(() => { layout(); onScroll(); }); }
+}
+function setHash(h) { suppressHash = true; if (location.hash !== "#" + h) location.hash = h; setTimeout(() => { suppressHash = false; }, 0); }
+async function enterServices(f = "all") {
+  if (portalBusy) return; portalBusy = true; setFilter(f);
+  if (REDUCED) { showView("services"); setHash("services"); portalBusy = false; return; }
+  const ov = $("#portal-ov"), wrap = $(".fillwrap", ov), fill = $(".fill", ov), pl = $(".pl", ov), ring = $(".ring", ov); ov.classList.add("on");
+  const maxR = Math.hypot(innerWidth, innerHeight) / 2 + 40;
+  await pl.animate([{ transform: "rotate(-18deg) scaleX(0)" }, { transform: "rotate(-18deg) scaleX(1)" }], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" }).finished;
+  pl.animate([{ transform: "rotate(-18deg) scaleX(1)", opacity: 1 }, { transform: "rotate(0deg) scaleX(.015)", opacity: 0 }], { duration: 380, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" });
+  await ring.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 360, delay: 160, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" }).finished;
+  ring.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 40, fill: "forwards" });
+  await fill.animate([{ clipPath: "circle(28px at 50% 50%)" }, { clipPath: `circle(${maxR}px at 50% 50%)` }], { duration: 780, easing: "cubic-bezier(.75,0,.25,1)", fill: "forwards" }).finished;
+  showView("services"); setHash("services");
+  $$("#svc-body .group:not([hidden]) .card").forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 120 + i * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+  await wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" }).finished;
+  [wrap, fill, pl, ring].forEach(e => e.getAnimations().forEach(a => a.cancel()));
+  ov.classList.remove("on"); portalBusy = false;
+}
+function goHome(target) {
+  showView("home"); setHash(target || "tools");
+  if (target) requestAnimationFrame(() => { const el = document.getElementById(target); if (el) el.scrollIntoView(); });
+}
+
+const per = p => p.label === "Lifetime" ? "once" : p.label === "Monthly" || p.label === "1 month" ? "/ month" : p.label === "3 months" ? "/ 3 months" : "/ year";
+function noteFor(it, j) {
+  const p = it.plans[j], m = it.plans[0];
+  if (p.label === "Lifetime" && it.plans.length > 1) return it.id === "ai" ? "Pro access + priority · pays off in " + Math.ceil(p.price / m.price) + " months" : "Pays for itself in " + Math.ceil(p.price / m.price) + " months";
+  if (p.label === "Lifetime") return "Pay once · lifetime updates";
+  if (p.label === "3 months") return "€" + (sp(p.price) / 3).toFixed(2) + " a month";
+  if (p.label === "1 year") return "€" + (sp(p.price) / 12).toFixed(2) + " a month";
+  return "Cancel any time · updates included";
+}
+function setCardPlan(card, j) {
+  const it = CATALOG.find(i => i.id === card.dataset.id), p = it.plans[j];
+  card.dataset.j = j;
+  $$(".cseg button", card).forEach((b, n) => b.setAttribute("aria-pressed", String(n === j)));
+  $(".price b", card).innerHTML = `${was(p.price)}${money(sp(p.price))}<span>${per(p)}</span>`;
+  $(".price small", card).textContent = (saleOn() ? "Christmas −20% · " : "") + noteFor(it, j);
+}
+function renderQuick() {
+  $("#quick").insertAdjacentHTML("beforeend", CATALOG.map(it => { const f = fromTxt(it); return `<button class="qrow" type="button" data-order="${it.id}" style="--c:${it.c}"><img src="${it.art}" alt=""><span><b>${it.name}</b><small>${it.kind}</small></span><span class="qp">from ${sm(f.price)} ${f.per}</span></button>`; }).join(""));
+}
+function renderCatalog() {
+  renderQuick();
+  $("#svc-tabs").innerHTML = [{ id: "all", label: "All" }, ...CATS].map(c => `<button class="tab" type="button" data-filter="${c.id}" aria-pressed="false">${c.label}<span class="n">${c.id === "all" ? CATALOG.length : CATALOG.filter(i => i.cat === c.id).length}</span></button>`).join("");
+  $("#svc-body").innerHTML = CATS.map(c => {
+    const items = CATALOG.filter(i => i.cat === c.id);
+    return `<section class="group" data-cat="${c.id}" aria-labelledby="g-${c.id}">
+      <div class="group-head"><h2 id="g-${c.id}">${c.label}</h2><span class="count">${items.length} ${items.length === 1 ? "tool" : "tools"}</span><i></i></div>
+      <div class="cards">${items.map(it => `
+        <article class="card${it.id === "ai" ? " hot" : ""}" style="--c:${it.c}" data-id="${it.id}">
+          ${it.id === "ai" ? '<span class="ribbon">Most powerful</span>' : ""}
+          <div class="card-art"><img alt="${it.name} screenshot" src="${it.art}" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-kind">${it.kind}</span>
+            <h3>${it.name}</h3>
+            <p>${it.desc}</p>
+            <ul>${it.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+            <div class="cseg${it.plans.length === 1 ? " one" : ""}" role="group" aria-label="${it.name} plan">${it.plans.map((p, j) => `<button type="button" data-plan="${j}" aria-pressed="false">${p.label === "Monthly" ? "Monthly" : p.label.replace(" months", " mo").replace(" month", " mo")}</button>`).join("")}</div>
+            <div class="card-foot"><span class="price"><b></b><small></small></span><button type="button" data-order="${it.id}">Order →</button></div>
+          </div>
+        </article>`).join("")}</div>
+    </section>`;
+  }).join("");
+  $$("#svc-body .card").forEach(card => { const it = CATALOG.find(i => i.id === card.dataset.id); setCardPlan(card, it.plans.length - 1); });
+}
+function setFilter(f) {
+  if (f !== "all" && !CATS.some(c => c.id === f)) f = "all";
+  $$("#svc-tabs .tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
+  $$("#svc-body .group").forEach(g => { g.hidden = f !== "all" && g.dataset.cat !== f; });
+}
+
+let current = null, planIdx = 0;
+function openOrder(id, j) {
+  const it = CATALOG.find(i => i.id === id); if (!it) return; current = it; planIdx = j != null && it.plans[j] ? +j : it.plans.length - 1;
+  const card = $("#modal-card"); card.style.setProperty("--c", it.c);
+  card.innerHTML = `<button class="modal-x" type="button" data-close="1" aria-label="Close">×</button>
+    <div><p class="kicker" style="color:var(--c)">${it.kind}</p><h2 id="m-title">${it.name}</h2><p style="color:var(--muted);margin-top:6px">${it.desc}</p></div>
+    <form id="m-form" novalidate style="display:grid;gap:16px">
+      <div class="field"><span class="lbl" id="lbl-plan">Plan</span><div class="seg" role="radiogroup" aria-labelledby="lbl-plan">${it.plans.map((p, i) => `<label for="plan-${i}"><input type="radio" name="plan" id="plan-${i}" value="${i}" ${i === planIdx ? "checked" : ""}><span>${p.label}<small>${sm(p.price)} · ${p.per}</small></span></label>`).join("")}</div></div>
+      <div class="total"><div><small>Total</small><br><b id="m-total">${money(sp(it.plans[planIdx].price))}</b></div><small>Key and download sent on Discord</small></div>
+      <button class="go" type="submit">Request this order</button>
+    </form>`;
+  $("#modal").hidden = false; document.body.style.overflow = "hidden";
+  $("#m-form").addEventListener("change", () => { planIdx = +$("input[name=plan]:checked").value; $("#m-total").textContent = money(sp(it.plans[planIdx].price)); });
+  $("#m-form").addEventListener("submit", e => { e.preventDefault(); showSummary(); });
+  setTimeout(() => { const f = $("input[name=plan]:checked"); f && f.focus(); }, 30);
+}
+function showSummary() {
+  const it = current, p = it.plans[planIdx];
+  const text = [`Void Tools order`, `Tool: ${it.name}`, `Plan: ${p.label} (${p.per})`, `Total: ${money(sp(p.price))}` + (saleOn() ? ` (Christmas −20%, was ${money(p.price)})` : "")].join("\n");
+  $("#modal-card").innerHTML = `<button class="modal-x" type="button" data-close="1" aria-label="Close">×</button>
+    <div><p class="kicker" style="color:var(--c)">Almost done</p><h2 id="m-title">Send us this summary</h2></div>
+    <div class="summary" id="m-sum"></div>
+    <p class="contact">Open a ticket on our Discord at <b>discord.gg/5cXwc5sBX</b> and paste it there. Your order goes through once we confirm it with you.</p>
+    <div class="row2"><button class="go" type="button" id="m-copy">Copy summary</button><a class="go" href="${DISCORD}" target="_blank" rel="noopener">Open Discord →</a></div>
+    <button class="ghost" type="button" id="m-back">Change plan</button>`;
+  $("#m-sum").textContent = text;
+  $("#m-copy").addEventListener("click", async e => { try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; } catch { const r = document.createRange(); r.selectNodeContents($("#m-sum")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = "Selected: press Ctrl+C"; } });
+  $("#m-back").addEventListener("click", () => openOrder(it.id));
+}
+function closeOrder() { $("#modal").hidden = true; document.body.style.overflow = ""; }
+
+let ticking = false;
+function onScroll() {
+  if (view !== "home") return;
+  seamsScroll();
+  const y = scrollY, down = y > lastY; lastY = y;
+  if (portalArmed && !portalBusy && down && !REDUCED) { const r = $("#enter .portal-copy").getBoundingClientRect(); if (r.top < innerHeight * .62 && r.bottom > 0) { portalArmed = false; enterServices("all"); } }
+}
+
+async function boot() {
+  layout();
+  xmas(); buildChips(); buildTools(); renderCatalog(); setFilter("all"); setupFrames();
+  gate($("#top"), videoScene($("#hero-video"), true), "0px");
+  gate($("#tour"), videoScene($("#tour-video"), false), "0px");
+  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+  layout(); armSeams(); seamObserver(); onScroll();
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
+  addEventListener("resize", () => { layout(); onScroll(); });
+  document.addEventListener("click", e => {
+    const en = e.target.closest("[data-enter]"); if (en) { e.preventDefault(); enterServices(en.dataset.enter); return; }
+    const pb = e.target.closest("[data-plan]"); if (pb) { setCardPlan(pb.closest(".card"), +pb.dataset.plan); return; }
+    const or = e.target.closest("[data-order]"); if (or) { const cd = or.closest(".card"); openOrder(or.dataset.order, cd ? cd.dataset.j : null); return; }
+    const fl = e.target.closest("[data-filter]"); if (fl) { setFilter(fl.dataset.filter); return; }
+    if (e.target.closest("[data-close]")) { closeOrder(); return; }
+    if (e.target.closest("#back-intro")) { goHome(null); return; }
+    const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); const id = a.getAttribute("href").slice(1); if (view !== "home") goHome(id); else { setHash(id); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); } }
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("#modal").hidden) closeOrder(); });
+  addEventListener("hashchange", () => { if (suppressHash) return; const h = location.hash.slice(1); if (h === "services") { if (view !== "services") showView("services"); } else if (view !== "home") goHome(h || null); });
+  const h = location.hash.slice(1);
+  if (h === "services") showView("services");
+  else if (h && document.getElementById(h)) requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
+}
+boot();
+}
+</script>
+</body>
+</html>
