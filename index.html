@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Void Tools</title>
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
@@ -170,7 +170,7 @@ h2 { font-size: clamp(26px, 3.2vw, 44px); }
 .facts span { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--hair); background: rgba(255,255,255,.03); color: #dcdbe6; }
 .facts svg { width: 15px; height: 15px; color: #9eeaff; flex: none; }
 .quick { position: relative; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: linear-gradient(160deg, rgba(158,234,255,.08), rgba(10,10,16,.85) 45%); box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06); padding: 10px; overflow: hidden; }
-.quick::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; background: url(img/mark-soft.png) center / contain no-repeat; opacity: .12; pointer-events: none; }
+.quick::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; background: url(mark-soft.png) center / contain no-repeat; opacity: .12; pointer-events: none; }
 .quick h2 { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 8px; }
 .qrow { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 12px; background: none; text-align: left; transition: background .2s; }
 .qrow:hover { background: rgba(255,255,255,.05); }
@@ -308,7 +308,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
 
 <div id="home">
   <nav class="nav" aria-label="Main">
-    <a class="nav-logo" href="#top"><img src="img/logo.png" alt="">VOID TOOLS</a>
+    <a class="nav-logo" href="#top"><img src="logo.png" alt="">VOID TOOLS</a>
     <div class="nav-links">
       <a href="#controller">Controller</a>
       <a href="#studio">Studio</a>
@@ -323,8 +323,8 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
 
   <header class="hero" id="top">
    <div class="hero-stage">
-    <img class="poster" src="img/hero.jpg" alt="">
-    <video id="hero-video" muted loop playsinline preload="auto" poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video>
+    <img class="poster" src="hero.jpg" alt="">
+    <video id="hero-video" muted loop playsinline preload="auto" poster="hero.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video>
     <div class="logo">
       <h1 class="wordmark" aria-label="Void"><span style="animation-delay:.5s">V</span><span style="animation-delay:.6s">O</span><span style="animation-delay:.7s">I</span><span style="animation-delay:.8s">D</span></h1>
       <p class="wordsub">TOOLS</p>
@@ -338,7 +338,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
   </header>
 
   <section class="chapter" id="controller" style="z-index:2; --c:#3fe0ff" aria-labelledby="cv-h">
-    <div class="chapter-bg"><img class="amb" alt="" src="img/controller-sticks.jpg"></div>
+    <div class="chapter-bg"><img class="amb" alt="" src="controller-sticks.jpg"></div>
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>01</span><b>Controller Opti</b></div></div>
     <div class="ch-grid">
       <div class="chapter-copy">
@@ -356,12 +356,12 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
       </div>
       <figure class="shotbox media" style="--ar: 1.574">
         <div class="device">
-          <img class="on" src="img/controller-sticks.jpg" alt="Stick tuning with live view of each stick" data-cap="Sticks">
-          <img src="img/controller-triggers.jpg" alt="Trigger tuning with curves" data-cap="Triggers" loading="lazy">
-          <img src="img/controller-timing.jpg" alt="Timing page with measured sample rate and jitter" data-cap="Timing" loading="lazy">
-          <img src="img/controller-setup.jpg" alt="Setup checklist" data-cap="Setup" loading="lazy">
-          <img src="img/controller-profiles.jpg" alt="Presets and saved profiles" data-cap="Profiles" loading="lazy">
-          <img src="img/controller-guide.jpg" alt="Built-in tuning guide" data-cap="Guide" loading="lazy">
+          <img class="on" src="controller-sticks.jpg" alt="Stick tuning with live view of each stick" data-cap="Sticks">
+          <img src="controller-triggers.jpg" alt="Trigger tuning with curves" data-cap="Triggers" loading="lazy">
+          <img src="controller-timing.jpg" alt="Timing page with measured sample rate and jitter" data-cap="Timing" loading="lazy">
+          <img src="controller-setup.jpg" alt="Setup checklist" data-cap="Setup" loading="lazy">
+          <img src="controller-profiles.jpg" alt="Presets and saved profiles" data-cap="Profiles" loading="lazy">
+          <img src="controller-guide.jpg" alt="Built-in tuning guide" data-cap="Guide" loading="lazy">
         </div>
         <figcaption class="shotbar"></figcaption>
       </figure>
@@ -369,15 +369,15 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
   </section>
 
   <section class="chapter flip" id="studio" style="z-index:3; --c:#9b6bff" aria-labelledby="vid-h">
-    <div class="chapter-bg"><img class="amb" alt="" src="img/studio-effects.jpg"></div>
+    <div class="chapter-bg"><img class="amb" alt="" src="studio-effects.jpg"></div>
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>02</span><b>Void Studio</b></div></div>
     <div class="ch-grid">
       <figure class="shotbox media" style="--ar: 1.664">
         <div class="device">
-          <img class="on" src="img/studio-effects.jpg" alt="Effects library with AI, colour and glitch categories" data-cap="Effects">
-          <img src="img/studio-trans.jpg" alt="Transitions library" data-cap="Transitions" loading="lazy">
-          <img src="img/studio-editor.jpg" alt="Editor with preview and multi-track timeline" data-cap="Timeline" loading="lazy">
-          <img src="img/studio-start.jpg" alt="New project screen with aspect ratio presets" data-cap="New project" loading="lazy">
+          <img class="on" src="studio-effects.jpg" alt="Effects library with AI, colour and glitch categories" data-cap="Effects">
+          <img src="studio-trans.jpg" alt="Transitions library" data-cap="Transitions" loading="lazy">
+          <img src="studio-editor.jpg" alt="Editor with preview and multi-track timeline" data-cap="Timeline" loading="lazy">
+          <img src="studio-start.jpg" alt="New project screen with aspect ratio presets" data-cap="New project" loading="lazy">
         </div>
         <figcaption class="shotbar"></figcaption>
       </figure>
@@ -398,7 +398,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
   </section>
 
   <section class="chapter" id="void-ai" style="z-index:4; --c:#8be36b" aria-labelledby="ai-h">
-    <div class="chapter-bg"><img class="amb" alt="" src="img/voidai-chat.jpg"></div>
+    <div class="chapter-bg"><img class="amb" alt="" src="voidai-chat.jpg"></div>
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>03</span><b>Void AI</b></div></div>
     <div class="ch-grid">
       <div class="chapter-copy">
@@ -417,7 +417,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
       </div>
       <figure class="shotbox media" style="--ar: 1.597">
         <div class="device">
-          <img class="on" src="img/voidai-chat.jpg" alt="Void AI chat with suggested tasks" data-cap="Chat">
+          <img class="on" src="voidai-chat.jpg" alt="Void AI chat with suggested tasks" data-cap="Chat">
         </div>
         <figcaption class="shotbar"></figcaption>
       </figure>
@@ -425,13 +425,13 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
   </section>
 
   <section class="chapter flip" id="separator" style="z-index:5; --c:#4f8cff" aria-labelledby="voc-h">
-    <div class="chapter-bg"><img class="amb" alt="" src="img/separator-adv.jpg"></div>
+    <div class="chapter-bg"><img class="amb" alt="" src="separator-adv.jpg"></div>
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>04</span><b>Song Separator</b></div></div>
     <div class="ch-grid">
       <figure class="shotbox media" style="--ar: 1.470">
         <div class="device">
-          <img class="on" src="img/separator-adv.jpg" alt="Song Separator with models, GPU device and blend options" data-cap="Advanced">
-          <img src="img/separator.jpg" alt="Song Separator ready for a song" data-cap="Drop a song" loading="lazy">
+          <img class="on" src="separator-adv.jpg" alt="Song Separator with models, GPU device and blend options" data-cap="Advanced">
+          <img src="separator.jpg" alt="Song Separator ready for a song" data-cap="Drop a song" loading="lazy">
         </div>
         <figcaption class="shotbar"></figcaption>
       </figure>
@@ -452,7 +452,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
   </section>
 
   <section class="chapter" id="lyrics" style="z-index:6; --c:#ff7a45" aria-labelledby="lrc-h">
-    <div class="chapter-bg"><img class="amb" alt="" src="img/lyrics.jpg"></div>
+    <div class="chapter-bg"><img class="amb" alt="" src="lyrics.jpg"></div>
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>05</span><b>Lyrics to LRC</b></div></div>
     <div class="ch-grid">
       <div class="chapter-copy">
@@ -471,7 +471,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
       </div>
       <figure class="shotbox media" style="--ar: .883">
         <div class="device">
-          <img class="on" src="img/lyrics.jpg" alt="Lyrics to LRC main window with song, settings and lyrics panels" data-cap="Main window">
+          <img class="on" src="lyrics.jpg" alt="Lyrics to LRC main window with song, settings and lyrics panels" data-cap="Main window">
         </div>
         <figcaption class="shotbar"></figcaption>
       </figure>
@@ -483,7 +483,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>06</span><b>The tour</b></div></div>
     <div class="ch-grid">
       <figure class="shotbox media" style="--ar: 1.778">
-        <div class="device"><video id="tour-video" src="img/trailer.mp4" poster="img/trailer-poster.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="device"><video id="tour-video" src="trailer.mp4" poster="trailer-poster.jpg" muted loop playsinline preload="metadata"></video></div>
         <figcaption class="shotbar"><span class="cap"><b>Trailer</b> · 20 s</span></figcaption>
       </figure>
       <div class="chapter-copy">
@@ -511,7 +511,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
   <section class="chapter portal" id="enter" style="z-index:9" aria-labelledby="enter-h">
     <div class="chapter-bg"></div>
     <div class="seam"><div class="seam-line glow"></div><div class="seam-title"><span>08</span><b>Enter the Void</b></div></div>
-    <div class="portal-ring" aria-hidden="true"><img src="img/mark-soft.png" alt=""></div>
+    <div class="portal-ring" aria-hidden="true"><img src="mark-soft.png" alt=""></div>
     <div class="portal-copy">
       <p class="kicker">Catalogue</p>
       <h2 id="enter-h">Every tool, with prices.</h2>
@@ -527,7 +527,7 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
 
 <main class="svc" id="services" hidden>
   <header class="svc-top">
-    <a class="nav-logo" href="#tools" aria-label="Back to the intro"><img src="img/logo.png" alt="">VOID TOOLS</a>
+    <a class="nav-logo" href="#tools" aria-label="Back to the intro"><img src="logo.png" alt="">VOID TOOLS</a>
     <div class="svc-tabs" id="svc-tabs" aria-label="Filter tools"></div>
     <button class="ghost" type="button" id="back-intro">Back to intro</button>
   </header>
@@ -565,11 +565,11 @@ html.xmas .card::before { content: ""; position: absolute; left: 0; right: 0; to
 const DISCORD = "https://discord.gg/5cXwc5sBX";
 
 const TOOLS = [
-  { id: "controller", name: "Controller Opti", kind: "Controllers", c: "#3fe0ff", desc: "Deadzones and curves for your pad, 0 µs added.", thumb: "img/controller-sticks.jpg", item: "controller" },
-  { id: "studio", name: "Void Studio", kind: "Video", c: "#9b6bff", desc: "190 effects, 144 transitions, 4K export.", thumb: "img/studio-effects.jpg", item: "studio" },
-  { id: "void-ai", name: "Void AI", kind: "AI", c: "#8be36b", desc: "Chat, code, photo, video and watcher, all local.", thumb: "img/voidai-chat.jpg", item: "ai" },
-  { id: "separator", name: "Song Separator", kind: "Audio", c: "#4f8cff", desc: "Vocals and instrumental stems on your GPU.", thumb: "img/separator-adv.jpg", item: "separator" },
-  { id: "lyrics", name: "Lyrics to LRC", kind: "Audio", c: "#ff7a45", desc: "Any song into synced .lrc lyrics, offline.", thumb: "img/lyrics.jpg", item: "lyrics" }
+  { id: "controller", name: "Controller Opti", kind: "Controllers", c: "#3fe0ff", desc: "Deadzones and curves for your pad, 0 µs added.", thumb: "controller-sticks.jpg", item: "controller" },
+  { id: "studio", name: "Void Studio", kind: "Video", c: "#9b6bff", desc: "190 effects, 144 transitions, 4K export.", thumb: "studio-effects.jpg", item: "studio" },
+  { id: "void-ai", name: "Void AI", kind: "AI", c: "#8be36b", desc: "Chat, code, photo, video and watcher, all local.", thumb: "voidai-chat.jpg", item: "ai" },
+  { id: "separator", name: "Song Separator", kind: "Audio", c: "#4f8cff", desc: "Vocals and instrumental stems on your GPU.", thumb: "separator-adv.jpg", item: "separator" },
+  { id: "lyrics", name: "Lyrics to LRC", kind: "Audio", c: "#ff7a45", desc: "Any song into synced .lrc lyrics, offline.", thumb: "lyrics.jpg", item: "lyrics" }
 ];
 const CATS = [
   { id: "gaming", label: "Gaming" },
@@ -578,11 +578,11 @@ const CATS = [
 ];
 const P = (label, price, per) => ({ label, price, per });
 const CATALOG = [
-  { id: "controller", cat: "gaming", art: "img/controller-sticks.jpg", c: "#3fe0ff", name: "Void Controller Opti", kind: "Gaming · controllers", desc: "Analogue conditioning and low-latency passthrough for game controllers, with live timing numbers.", bullets: ["Xbox, DualSense, DualShock 4 and third-party pads", "Per-stick deadzones, anti-deadzone and curves", "Presets and shareable profiles"], plans: [P("Monthly", 2, "per month · updates"), P("Lifetime", 5, "one-time · lifetime updates")] },
-  { id: "studio", cat: "media", art: "img/studio-effects.jpg", c: "#9b6bff", name: "Void Studio", kind: "Video · editor", desc: "A multi-track video editor with keyframes, AI effects and 4K export.", bullets: ["190 effects, 144 transitions, 98 filters", "AI background, person effect and face blur", "Presets for TikTok, YouTube, Instagram and 4K"], plans: [P("1 month", 5, "1 month · updates"), P("3 months", 10, "3 months · updates"), P("1 year", 20, "1 year · updates"), P("Lifetime", 60, "one-time · lifetime updates")] },
-  { id: "separator", cat: "media", art: "img/separator-adv.jpg", c: "#4f8cff", name: "Song Separator", kind: "Audio · stems", desc: "Split a song into vocals and instrumental on your graphics card and play the stems side by side.", bullets: ["UVR MDX-NET models", "Fast, Balanced and Best", "16-bit, 24-bit or float"], plans: [P("Lifetime", 5, "one-time · lifetime updates")] },
-  { id: "lyrics", cat: "media", art: "img/lyrics.jpg", c: "#ff7a45", name: "Lyrics to LRC", kind: "Audio · lyrics", desc: "Drop in a song, get synced lyrics back as LRC, word-by-word LRC or plain text.", bullets: ["Up to large-v3 quality", "Mixed languages and Greek", "Your own training set"], plans: [P("Lifetime", 5, "one-time · lifetime updates")] },
-  { id: "ai", cat: "ai", art: "img/voidai-chat.jpg", c: "#8be36b", name: "Void AI", kind: "AI · local", desc: "Your own AI on your PC: chat, code, photo, video and watcher skills, plus trainers and Remote.", bullets: ["Void V1.2 and your own custom AIs", "Tests code and builds .exe / .dll", "Lifetime adds Pro access and priority"], plans: [P("1 month", 10, "1 month · updates"), P("3 months", 20, "3 months · updates"), P("1 year", 50, "1 year · updates"), P("Lifetime", 200, "one-time · updates · Pro access · priority")] }
+  { id: "controller", cat: "gaming", art: "controller-sticks.jpg", c: "#3fe0ff", name: "Void Controller Opti", kind: "Gaming · controllers", desc: "Analogue conditioning and low-latency passthrough for game controllers, with live timing numbers.", bullets: ["Xbox, DualSense, DualShock 4 and third-party pads", "Per-stick deadzones, anti-deadzone and curves", "Presets and shareable profiles"], plans: [P("Monthly", 2, "per month · updates"), P("Lifetime", 5, "one-time · lifetime updates")] },
+  { id: "studio", cat: "media", art: "studio-effects.jpg", c: "#9b6bff", name: "Void Studio", kind: "Video · editor", desc: "A multi-track video editor with keyframes, AI effects and 4K export.", bullets: ["190 effects, 144 transitions, 98 filters", "AI background, person effect and face blur", "Presets for TikTok, YouTube, Instagram and 4K"], plans: [P("1 month", 5, "1 month · updates"), P("3 months", 10, "3 months · updates"), P("1 year", 20, "1 year · updates"), P("Lifetime", 60, "one-time · lifetime updates")] },
+  { id: "separator", cat: "media", art: "separator-adv.jpg", c: "#4f8cff", name: "Song Separator", kind: "Audio · stems", desc: "Split a song into vocals and instrumental on your graphics card and play the stems side by side.", bullets: ["UVR MDX-NET models", "Fast, Balanced and Best", "16-bit, 24-bit or float"], plans: [P("Lifetime", 5, "one-time · lifetime updates")] },
+  { id: "lyrics", cat: "media", art: "lyrics.jpg", c: "#ff7a45", name: "Lyrics to LRC", kind: "Audio · lyrics", desc: "Drop in a song, get synced lyrics back as LRC, word-by-word LRC or plain text.", bullets: ["Up to large-v3 quality", "Mixed languages and Greek", "Your own training set"], plans: [P("Lifetime", 5, "one-time · lifetime updates")] },
+  { id: "ai", cat: "ai", art: "voidai-chat.jpg", c: "#8be36b", name: "Void AI", kind: "AI · local", desc: "Your own AI on your PC: chat, code, photo, video and watcher skills, plus trainers and Remote.", bullets: ["Void V1.2 and your own custom AIs", "Tests code and builds .exe / .dll", "Lifetime adds Pro access and priority"], plans: [P("1 month", 10, "1 month · updates"), P("3 months", 20, "3 months · updates"), P("1 year", 50, "1 year · updates"), P("Lifetime", 200, "one-time · updates · Pro access · priority")] }
 ];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -815,3 +815,4 @@ boot();
 </script>
 </body>
 </html>
+
